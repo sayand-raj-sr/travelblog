@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Blog</title>
+      <link rel="icon" type="image/png" href="https://tse4.mm.bing.net/th/id/OIP.ulryycfiPvHOybggQAdbSAHaHQ?rs=1&pid=ImgDetMain&o=7&rm=3">
+
+  <style>
+    .banner {
+      position: relative;
+      background: url("https://www.digdash.com/wp-content/uploads/2019/02/blog-digdash-bigdata-decisionnel-bi-data-dataviz-tableaux-de-bord-logiciel-business-intelligence-big-data-analytics-43.jpg") no-repeat, center;
+      height: 80vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      color: rgb(255, 255, 255);
+    }
+
+    .overlay {
+      font-size: 70px;
+
+    }
+
+    .overlay p {
+      font-size: 25px;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .content {
+      margin-top: 80px;
+      margin-left: 80px;
+    }
+
+    .content h2 {
+      font-size: 30px;
+      font-weight: bolder;
+    }
+
+    .content p {
+      margin-top: 10px;
+      font-size: medium;
+    }
+
+    /* styles.css */
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 2rem;
+      gap: 2rem;
+    }
+
+    .main-article {
+      flex: 2;
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .main-article h2 {
+      font-size: 1.8rem;
+      color: #d32f2f;
+    }
+
+    .main-article p {
+      margin: 1rem 0;
+      font-size: 1rem;
+    }
+
+    .read-more {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: #d32f2f;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .sidebar {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sidebar-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .sidebar-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .sidebar-item h4 {
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .sidebar-item span {
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    .trending-banner {
+      background: #c62828;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    .blog-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .blog-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .blog-content {
+      padding: 1rem;
+    }
+
+    .blog-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #d32f2f;
+    }
+
+    .blog-content p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: #777;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .read-more {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: #d32f2f;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+    <!-- Logo & Tagline -->
+    <div class="flex flex-col">
+      <h1 class="text-2xl font-bold text-gray-800 tracking-wide">I AM AILEEN</h1>
+      <span class="text-sm text-pink-600 uppercase">Lifestyle & Travel Blog</span>
+    </div>
+
+    <!-- Navigation Links -->
+    <ul class="hidden md:flex space-x-6 text-gray-700 font-medium">
+      <li><a href="./home.html" class="hover:text-pink-600 transition">Home</a></li>
+      <li><a href="./about.html" class="hover:text-pink-600 transition">About</a></li>
+      <li><a href="./blog.html" class="hover:text-pink-600 transition">Blog</a></li>
+      <li><a href="#" class="hover:text-pink-600 transition">Resources</a></li>
+      <li><a href="./destination.html" class="hover:text-pink-600 transition">Destinations</a></li>
+      <li><a href="#" class="hover:text-pink-600 transition">Food</a></li>
+      <li><a href="#" class="hover:text-pink-600 transition">Shop</a></li>
+      <li><a href="./contact.html" class="hover:text-pink-600 transition">Contact</a></li>
+    </ul>
+
+    <!-- Search Icon -->
+      <form class="max-w-md mx-auto">
+  <label for="search" class="sr-only">Search</label>
+  <div class="relative">
+    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+      <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+      </svg>
+    </div>
+    <input
+      type="search"
+      id="search"
+      class="block w-full h-4 p-4 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500"
+      placeholder="Search destinations, courses..."
+      required
+    />
+    
+  </div>
+</form>
+  </nav>
+  <section class="banner">
+    <div class="overlay">
+      <h2>Travel Blog</h2>
+      <p>Guides & Stories</p>
+    </div>
+  </section>
+  <main class="container">
+    <!-- Main Article -->
+    <section class="main-article">
+      <div>
+
+        <h2>53 Countries Offering a Digital Nomad Visa</h2>
+        <p>An extensive list of countries that offer a Digital Nomad Visa (or an equivalent) for remote workers,
+          freelancers and entrepreneurs.</p>
+        <a href="#" class="read-more">READ MORE</a>
+      </div>
+    </section>
+
+    <!-- Sidebar Articles -->
+    <aside class="sidebar">
+      <div class="sidebar-item">
+        <img src="https://blog.thomascook.in/wp-content/uploads/2022/08/Most-Iconic-Landmarks-in-Singapore-scaled.jpg"
+          alt="Singapore Layover" />
+        <div>
+          <h4>Singapore Layover: Things to Do In & Out of the Airport in 24 Hours</h4>
+          <span>Aug 25, 2015</span>
+        </div>
+      </div>
+      <div class="sidebar-item">
+        <img src="https://i.pinimg.com/originals/83/bc/1c/83bc1c330e328f603a64e20c34f82ff8.jpg" alt="Seoul Itinerary" />
+        <div>
+          <h4>Seoul Itinerary: Ultimate DIY Travel Guide for South Korea for 5 Days</h4>
+          <span>Jun 10, 2015</span>
+        </div>
+      </div>
+      <div class="sidebar-item">
+        <img src="https://ci-prod.imgix.net/upload/galeriadeimagens/00206959.jpg" alt="Japan Itinerary" />
+        <div>
+          <h4>Japan Itinerary for First-Time Visitors: 4 to 10 Days or More</h4>
+          <span>Dec 28, 2014</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Trending Banner -->
+  <div class="trending-banner">
+    <strong>TRENDING:</strong> 7-Day Croatia Sailing Itinerary From Split to Dubrovnik (Tips & Travel Guide)
+  </div>
+  <section class="px-6 py-8 bg-white">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4 text-center">FILTER BY CATEGORY</h2>
+
+
+    <button
+      class="relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 ml-70">
+      <span
+        class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-transparent group-hover:dark:bg-transparent">
+        Destinations
+      </span>
+    </button>
+    <button
+      class="relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-cyan-500 to-blue-500 group-hover:from-cyan-500 group-hover:to-blue-500 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-cyan-200 dark:focus:ring-cyan-800">
+      <span
+        class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-transparent group-hover:dark:bg-transparent">
+        Knowledge
+      </span>
+    </button>
+    <button
+      class="relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-green-400 to-blue-600 group-hover:from-green-400 group-hover:to-blue-600 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800">
+      <span
+        class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-transparent group-hover:dark:bg-transparent">
+        Lifestyle
+      </span>
+    </button>
+    <button
+      class="relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-purple-500 to-pink-500 group-hover:from-purple-500 group-hover:to-pink-500 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-purple-200 dark:focus:ring-purple-800">
+      <span
+        class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-transparent group-hover:dark:bg-transparent">
+        Reviews & Top Lists
+      </span>
+    </button>
+    <button
+      class="relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-pink-500 to-orange-400 group-hover:from-pink-500 group-hover:to-orange-400 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-pink-200 dark:focus:ring-pink-800">
+      <span
+        class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-transparent group-hover:dark:bg-transparent">
+        Travel & Adventures
+      </span>
+    </button>
+    <button
+      class="relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-teal-300 to-lime-300 group-hover:from-teal-300 group-hover:to-lime-300 dark:text-white dark:hover:text-gray-900 focus:ring-4 focus:outline-none focus:ring-lime-200 dark:focus:ring-lime-800">
+      <span
+        class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-transparent group-hover:dark:bg-transparent">
+        Travel Activities
+      </span>
+    </button>
+  </section>
+  <section class="blog-section">
+    <div class="blog-card">
+      <img src="https://cdn.wallpapersafari.com/0/96/IsX8Ae.jpg" alt="Europe Village" />
+      <div class="blog-content">
+        <h3>How to Stay in Europe Longer Than 90 Days — Including the...</h3>
+        <p>Here’s how to stay in Europe longer and extend your stay in the Schengen Countries / Area for more than 3
+          months — the legal way!</p>
+        <div class="meta">
+          <span>Sep 4, 2023</span>
+          <span>15 comments</span>
+          <span>9 min read</span>
+        </div>
+        <a href="./blogsingle.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.xPiWSlAMHHUjZRikNS-UMQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3"
+        alt="Boracay Beach" />
+      <div class="blog-content">
+        <h3>Top Fun Things to Do in Boracay, Philippines (Best...)</h3>
+        <p>Find out the BEST things to do in Boracay, one of the world’s top island destinations famed for its white
+          sand beaches!</p>
+        <div class="meta">
+          <span>Aug 27, 2023</span>
+          <span>15 comments</span>
+          <span>10 min read</span>
+        </div>
+        <a href="./blogsingle.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img
+        src="https://th.bing.com/th/id/R.8cb09ad039af769bb78ef76ba6cba2b1?rik=HA72EI9f2bG37A&riu=http%3a%2f%2fwhentogo.org%2fwp-content%2fuploads%2f2015%2f03%2fwhen_to_go_to_singapore.jpg&ehk=FlOyXE16ou9eL%2bMHMzHHZIFV9G5HQ0YUkF18agTOBJI%3d&risl=&pid=ImgRaw&r=0"
+        alt="Singapore Airport" />
+      <div class="blog-content">
+        <h3>Singapore Layover: Things to Do In & Out of the Airport in...</h3>
+        <p>Transform your long Singapore layover into an exciting adventure with these top things to do in or out of
+          Changi Airport within 24 hours!</p>
+        <div class="meta">
+          <span>Aug 27, 2023</span>
+          <span>15 comments</span>
+          <span>10 min read</span>
+        </div>
+        <a href="./blogsingle.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="https://th.bing.com/th/id/R.4e312752589af6f4da3d6cf28e2f9775?rik=6XvqwkBl8ue5ew&riu=http%3a%2f%2fphotos.wikimapia.org%2fp%2f00%2f03%2f67%2f44%2f20_full.jpg&ehk=tZ93i9NWQQUrD9mGvJIMN0tkrsdq1m1xzNI%2bJhdcGys%3d&risl=&pid=ImgRaw&r=0" alt="Europe Village" />
+      <div class="blog-content">
+        <h3>Things to Do on Bastile Day in Paris,France(Celebration...)</h3>
+        <p>see to top tips&things to  do on Bastile day when you're in Paries France.A day of fairworks,parties and parades are instore!</p>
+        <div class="meta">
+          <span>jul 14, 2023</span>
+          <span>15 comments</span>
+          <span>9 min read</span>
+        </div>
+        <a href="./blogsingle.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.gKHNG13NFCrlPKSz8zlnCwHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"
+        alt="Boracay Beach" />
+      <div class="blog-content">
+        <h3>Top Fun Things to Do in Boracay, Philippines (Best...)</h3>
+        <p>Find out the BEST things to do in Boracay, one of the world’s top island destinations famed for its white
+          sand beaches!</p>
+        <div class="meta">
+          <span>Aug 27, 2023</span>
+          <span>15 comments</span>
+          <span>10 min read</span>
+        </div>
+        <a href="./blogsingle.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img
+        src="https://deih43ym53wif.cloudfront.net/coron-palawan-philippines-shutterstock_329793749_e5794636b7.jpeg"
+        alt="Singapore Airport" />
+      <div class="blog-content">
+        <h3>Singapore Layover: Things to Do In & Out of the Airport in...</h3>
+        <p>Transform your long Singapore layover into an exciting adventure with these top things to do in or out of
+          Changi Airport within 24 hours!</p>
+        <div class="meta">
+          <span>Aug 27, 2023</span>
+          <span>15 comments</span>
+          <span>10 min read</span>
+        </div>
+        <a href="./blogsingle.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="https://tourismbh.s3.me-south-1.amazonaws.com/uploads/Four_Seasons_Banner_1.webp"
+        alt="Boracay Beach" />
+      <div class="blog-content">
+        <h3>Top Fun Things to Do in Boracay, Philippines (Best...)</h3>
+        <p>Find out the BEST things to do in Boracay, one of the world’s top island destinations famed for its white
+          sand beaches!</p>
+        <div class="meta">
+          <span>Aug 27, 2023</span>
+          <span>15 comments</span>
+          <span>10 min read</span>
+        </div>
+        <a href="./blogsingle.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img
+        src="https://tse1.mm.bing.net/th/id/OIP.E8z0Zsb-HoSpgoxQ8U1GbwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"
+        alt="Singapore Airport" />
+      <div class="blog-content">
+        <h3>Singapore Layover: Things to Do In & Out of the Airport in...</h3>
+        <p>Transform your long Singapore layover into an exciting adventure with these top things to do in or out of
+          Changi Airport within 24 hours!</p>
+        <div class="meta">
+          <span>Aug 27, 2023</span>
+          <span>15 comments</span>
+          <span>10 min read</span>
+        </div>
+        <a href="./blogsingle.html" class="read-more">READ MORE</a>
+      </div>
+    </div>
+  </section>
+
+<section>
+    
+
+<footer class="bg-white dark:bg-gray-100">
+    <div class="mx-auto w-full max-w-screen-xl">
+      <div class="grid grid-cols-2 gap-8 px-4 py-6 lg:py-8 md:grid-cols-4">
+        <div>
+            <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Company</h2>
+            <ul class="text-gray-500 dark:text-gray-400 font-medium">
+                <li class="mb-4">
+                    <a href="#" class=" hover:underline">About</a>
+                </li>
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">Careers</a>
+                </li>
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">Brand Center</a>
+                </li>
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">Blog</a>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Help center</h2>
+            <ul class="text-gray-500 dark:text-gray-400 font-medium">
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">Discord Server</a>
+                </li>
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">Twitter</a>
+                </li>
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">Facebook</a>
+                </li>
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">Contact Us</a>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Legal</h2>
+            <ul class="text-gray-500 dark:text-gray-400 font-medium">
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">Privacy Policy</a>
+                </li>
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">Licensing</a>
+                </li>
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">Terms &amp; Conditions</a>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Download</h2>
+            <ul class="text-gray-500 dark:text-gray-400 font-medium">
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">iOS</a>
+                </li>
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">Android</a>
+                </li>
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">Windows</a>
+                </li>
+                <li class="mb-4">
+                    <a href="#" class="hover:underline">MacOS</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="px-4 py-6 bg-gray-100 dark:bg-gray-700 md:flex md:items-center md:justify-between">
+        <span class="text-sm text-gray-500 dark:text-gray-300 sm:text-center">© 2023 <a href="https://flowbite.com/">Flowbite™</a>. All Rights Reserved.
+        </span>
+        <div class="flex mt-4 sm:justify-center md:mt-0 space-x-5 rtl:space-x-reverse">
+            <a href="#" class="text-gray-400 hover:text-gray-900 dark:hover:text-white">
+                  <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 8 19">
+                        <path fill-rule="evenodd" d="M6.135 3H8V0H6.135a4.147 4.147 0 0 0-4.142 4.142V6H0v3h2v9.938h3V9h2.021l.592-3H5V3.591A.6.6 0 0 1 5.592 3h.543Z" clip-rule="evenodd"/>
+                    </svg>
+                  <span class="sr-only">Facebook page</span>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-gray-900 dark:hover:text-white">
+                  <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 21 16">
+                        <path d="M16.942 1.556a16.3 16.3 0 0 0-4.126-1.3 12.04 12.04 0 0 0-.529 1.1 15.175 15.175 0 0 0-4.573 0 11.585 11.585 0 0 0-.535-1.1 16.274 16.274 0 0 0-4.129 1.3A17.392 17.392 0 0 0 .182 13.218a15.785 15.785 0 0 0 4.963 2.521c.41-.564.773-1.16 1.084-1.785a10.63 10.63 0 0 1-1.706-.83c.143-.106.283-.217.418-.33a11.664 11.664 0 0 0 10.118 0c.137.113.277.224.418.33-.544.328-1.116.606-1.71.832a12.52 12.52 0 0 0 1.084 1.785 16.46 16.46 0 0 0 5.064-2.595 17.286 17.286 0 0 0-2.973-11.59ZM6.678 10.813a1.941 1.941 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.919 1.919 0 0 1 1.8 2.047 1.93 1.93 0 0 1-1.8 2.045Zm6.644 0a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.918 1.918 0 0 1 1.8 2.047 1.93 1.93 0 0 1-1.8 2.045Z"/>
+                    </svg>
+                  <span class="sr-only">Discord community</span>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-gray-900 dark:hover:text-white">
+                  <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 17">
+                    <path fill-rule="evenodd" d="M20 1.892a8.178 8.178 0 0 1-2.355.635 4.074 4.074 0 0 0 1.8-2.235 8.344 8.344 0 0 1-2.605.98A4.13 4.13 0 0 0 13.85 0a4.068 4.068 0 0 0-4.1 4.038 4 4 0 0 0 .105.919A11.705 11.705 0 0 1 1.4.734a4.006 4.006 0 0 0 1.268 5.392 4.165 4.165 0 0 1-1.859-.5v.05A4.057 4.057 0 0 0 4.1 9.635a4.19 4.19 0 0 1-1.856.07 4.108 4.108 0 0 0 3.831 2.807A8.36 8.36 0 0 1 0 14.184 11.732 11.732 0 0 0 6.291 16 11.502 11.502 0 0 0 17.964 4.5c0-.177 0-.35-.012-.523A8.143 8.143 0 0 0 20 1.892Z" clip-rule="evenodd"/>
+                </svg>
+                  <span class="sr-only">Twitter page</span>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-gray-900 dark:hover:text-white">
+                  <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 .333A9.911 9.911 0 0 0 6.866 19.65c.5.092.678-.215.678-.477 0-.237-.01-1.017-.014-1.845-2.757.6-3.338-1.169-3.338-1.169a2.627 2.627 0 0 0-1.1-1.451c-.9-.615.07-.6.07-.6a2.084 2.084 0 0 1 1.518 1.021 2.11 2.11 0 0 0 2.884.823c.044-.503.268-.973.63-1.325-2.2-.25-4.516-1.1-4.516-4.9A3.832 3.832 0 0 1 4.7 7.068a3.56 3.56 0 0 1 .095-2.623s.832-.266 2.726 1.016a9.409 9.409 0 0 1 4.962 0c1.89-1.282 2.717-1.016 2.717-1.016.366.83.402 1.768.1 2.623a3.827 3.827 0 0 1 1.02 2.659c0 3.807-2.319 4.644-4.525 4.889a2.366 2.366 0 0 1 .673 1.834c0 1.326-.012 2.394-.012 2.72 0 .263.18.572.681.475A9.911 9.911 0 0 0 10 .333Z" clip-rule="evenodd"/>
+                  </svg>
+                  <span class="sr-only">GitHub account</span>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-gray-900 dark:hover:text-white">
+                  <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 0a10 10 0 1 0 10 10A10.009 10.009 0 0 0 10 0Zm6.613 4.614a8.523 8.523 0 0 1 1.93 5.32 20.094 20.094 0 0 0-5.949-.274c-.059-.149-.122-.292-.184-.441a23.879 23.879 0 0 0-.566-1.239 11.41 11.41 0 0 0 4.769-3.366ZM8 1.707a8.821 8.821 0 0 1 2-.238 8.5 8.5 0 0 1 5.664 2.152 9.608 9.608 0 0 1-4.476 3.087A45.758 45.758 0 0 0 8 1.707ZM1.642 8.262a8.57 8.57 0 0 1 4.73-5.981A53.998 53.998 0 0 1 9.54 7.222a32.078 32.078 0 0 1-7.9 1.04h.002Zm2.01 7.46a8.51 8.51 0 0 1-2.2-5.707v-.262a31.64 31.64 0 0 0 8.777-1.219c.243.477.477.964.692 1.449-.114.032-.227.067-.336.1a13.569 13.569 0 0 0-6.942 5.636l.009.003ZM10 18.556a8.508 8.508 0 0 1-5.243-1.8 11.717 11.717 0 0 1 6.7-5.332.509.509 0 0 1 .055-.02 35.65 35.65 0 0 1 1.819 6.476 8.476 8.476 0 0 1-3.331.676Zm4.772-1.462A37.232 37.232 0 0 0 13.113 11a12.513 12.513 0 0 1 5.321.364 8.56 8.56 0 0 1-3.66 5.73h-.002Z" clip-rule="evenodd"/>
+                </svg>
+                  <span class="sr-only">Dribbble account</span>
+              </a>
+        </div>
+      </div>
+    </div>
+</footer>
+
+</section>
+</body>
+
+</html>
